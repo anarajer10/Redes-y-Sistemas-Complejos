@@ -1,0 +1,233 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{bm}
+
+\begin{document}
+%Portada
+\begin{titlepage}
+	\centering
+
+	{\LARGE \textbf{Redes y Sistemas Complejos} \par}
+	\vspace{1cm}
+
+	{\Large \textbf{Práctica 2:} \par}
+	\vspace{0.5cm}
+	{\large \textbf{Procedimientos generales\\
+	de las redes mediante \textit{Gephi} \\
+	y simuladores en \textit{NetLogo}}\par}
+	\vspace{1cm}
+
+	%Logo de la escuela
+	\includegraphics[width=0.9\textwidth]{logoUgr}
+	\vspace{1cm}
+
+	Autor: \\
+	Ana Aragón Jerónimo \\
+	anarajer@correo.ugr.es \\
+	74538388B 
+	\vspace{1cm}
+
+	{\large Curso 2025-2026 \par}
+	{\large Prof. Óscar Cordón García \par}
+	\vspace{1cm}
+
+	{\large Universidad de Granada \par}
+	{\large E. T. S. de Ingenierías Informática y de Telecomunicación \par}
+\end{titlepage}
+
+%índice
+\tableofcontents
+\newpage
+
+\section{Introducción}
+  
+Como se ha visto en el \texttt{Tema 2: Aspectos Básicos y Propiedades \\ Estructurales de las Redes}, se denomina como \texttt{componente gigante} a aquella componente conexa de la red de mayor tamaño y que incluya una fracción significativa de la red completa.
+\vspace{0.5cm}
+
+En esta segunda práctica se va a hacer uso de la herramienta \textit{NetLogo} para estudiar la componente gigante en distintos tipos de redes que se analizarán a continuación a través de una serie de preguntas planteadas para cada caso en concreto.
+\vspace{0.5cm}
+
+Para ello, se van a analizar 3 casos de estudio:
+\begin{enumerate}
+	\item \textbf{Componente Gigante de una Red Aleatoria} \\ (\textit{Netlogo T2-1-Giant-Component.nlogo}).
+	\item \textbf{Dos Componentes Gigantes de una Red Aleatoria} \\ (\textit{Netlogo T2-2-ErdosRenyiTwoComponents.nlogo}).
+	\item \textbf{Componente Gigante de un Reticulo 2D} \\ (\textit{Netlogo T2-LatticePercolation.nlogo}).
+\end{enumerate}
+\vspace{0.5cm}
+
+Cada caso permite, bajo diferentes condiciones, observar cómo y cuándo aparece la componente gigante, pudiendo además modificar los parámetros con los que analizar la red.
+\vspace{0.5cm}
+
+\newpage
+
+\section{Componente Gigante de una Red Aleatoria}
+
+\begin{enumerate}
+	\item \textbf{Deja correr el modelo hasta el final. ¿Responde la componente gigante obtenida a las características de dicho nombre?}
+	\vspace{0.3cm}
+
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{fase1.png}
+			{\scriptsize (1) Antes de ejecutar.}
+		\end{minipage}		
+		\hfill
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{fase2.png}
+			{\scriptsize (2) Principio de la ejecución.}
+		\end{minipage}
+		\vspace{0.2cm}
+
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{fase3.png}
+			{\scriptsize (3) Progreso de la ejecución.}
+		\end{minipage}		
+		\hfill
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{fase4.png}
+			{\scriptsize (4) Final de la ejecución.}
+		\end{minipage}
+
+		\caption{Fases al ejecutar el modelo.}
+		\label{fig:fases}
+	\end{figure}
+	\vspace{0.2cm}
+
+	Para este primer modelo, al ver las distintas fases por las que pasa al ejecutarse se comprueba claramente como se forma la componente gigante y como va aumentando de tamaño tras cada tick, hasta llegar a componer incluso la red completa. Por lo que sí responde a las características de su nombre, tal y como se definió en la introducción: la componente conexa de mayor tamaño de la red, formada por la mayoría de los nodos al progresar la ejecución (e incluso terminando dicha ejecución con todos los nodos conectados entre sí).
+	\vspace{1.1cm}
+
+	\item \textbf{Ejecuta el modelo de nuevo, esta vez paso a paso. Observa cómo crecen las componentes. ¿Qué ocurre cuando la curva del gráfico tiene una pendiente más pronunciada?}
+	\vspace{0.3cm}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{curva.png}
+		\caption{Curva del gráfico.}
+		\label{fig:curva}
+	\end{figure}
+	\vspace{0.2cm}
+
+	Se puede observar que, cuando la curva pasa a tener una pendiente más pronunciada, la componente gigante está creciendo debido a que más nodos están pasando a formar parte de esta. 
+	\vspace{0.5cm}
+
+	También corrobora la teoría de grafos aleatorios de Erdos y Rényi, en la que se expone que la componente gigante de una red crece rápidamente después de que el grado medio sea 1, es decir, dentro de una red bastante fragmentada pasa de haber diversas componentes conexas de tamaño menor a una componente conexa en la que se encuentran la mayoría de los nodos de la red.
+	\vspace{0.5cm}
+
+	\newpage
+	
+	\item \textbf{Ejecuta el modelo con un número pequeño de nodos (como 10) y observa el gráfico. ¿En qué difiere del obtenido cuando se hace funcionar el modelo con un gran número de nodos (por ejemplo, 300)? Si lo ejecutas varias veces con el mismo número de nodos, ¿cuánto varía el gráfico de una ejecución a otra?}
+	\vspace{0.3cm}
+
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{10nodos.png}
+			{\scriptsize (1) Ejecución con 10 nodos.}
+		\end{minipage}		
+		\hfill
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{300nodos.png}
+			{\scriptsize (2) Ejecución con 300 nodos.}
+		\end{minipage}
+		\caption{Variaciones en función del número de nodos.}
+		\label{fig:numnodos}
+	\end{figure}
+	\vspace{0.2cm}
+
+	Tras haber observado ambos casos, cuando el modelo se ejecuta con un número pequeño de nodos (10), no se ve tan claramente la \textit{transición de fase} como en el caso de un mayor número de nodos (300), en el que se aprecia con mayor claridad la curva de crecimiento de la componente gigante y la \textit{transición de fase}, es decir, el \texttt{punto crítico} de crecimiento tras superar el valor de 1 como grado medio en una red, estudiado por Erdos y Rényi, es más evidente. 
+	\vspace{0.5cm}
+
+	También cabe mencionar el estancamiento en las fases finales de ejecución del modelo con un número mayor de nodos, donde el crecimiento de la componente gigante ya es apenas notable al haberse alcanzado la mayoría de las conexiones posibles entre los nodos de la red completa.
+	\vspace{0.5cm}
+
+	Tras ejecutar el modelo repetidas veces con un número pequeño de nodos (10), el gráfico puede variar algo entre distintas ejecuciones debido a la aleatoriedad de conexiones ente los nodos, pudiendo verse diferencias en la curva de crecimiento de la componente gigante. En cambio, al aumentar el número de nodos (300), por otro lado, la curva en distintas ejecuciones es bastante similar, debido a que la aleatoriedad se distribuye entre muchos nodos y suaviza la curva de crecimiento.
+	
+	\item \textbf{En este momento, la probabilidad de que dos nodos cualesquiera queden conectados entre sí es la misma. ¿Puedes pensar en formas de hacer que algunos nodos sean más atractivos para conectarse que otros? ¿Cómo influiría eso en la formación de la componente gigante?}
+	\vspace{0.3cm}
+
+	Se podría hacer que algunos nodos sean más atractivos que otros haciendo que la probabilidad de conexión dependa del grado actual de cada nodo, provocando que los nodos con más enlaces tengan más probabilidades de formar nuevas conexiones. 
+	\vspace{0.5cm}
+
+	Así, se aceleraría el proceso de aparición y crecimiento de la componente gigante dentro de la red, por lo que esta crecería más rápido que en una red con una probabilidad equitativa para todos los nodos, y aunque se formaran varios grupos al haber varias componentes conexas con un grado mayor, se acabarían uniendo y creando una componente gigante que contuviese a la mayoría de la red.
+
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\section{Dos Componentes Gigantes de una Red Aleatoria}
+
+\begin{enumerate}
+	\item \textbf{¿Cuántos clics en ADD-ONE-EDGE necesitas para mezclar las dos componentes gigantes?}
+	\vspace{0.3cm}
+
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{sinredo.png}
+			{\scriptsize (1) Ejecución con KEEP-SEPARATE.}
+		\end{minipage}		
+		\hfill
+		\begin{minipage}[b]{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{conredo.png}
+			{\scriptsize (2) Aplicado el REDO-LAYOUT.}
+		\end{minipage}
+		\caption{Componentes gigantes separadas.}
+		\label{fig:separadas}
+	\end{figure}
+	\vspace{0.2cm}
+
+	Tras generar los nodos (100) añadir todas las aristas posibles dentro de cada componente gigante, separadas con la función \texttt{KEEP-SEPARATE}, quedan 2 componentes gigantes con 50 nodos cada una, siendo el grado medio de 49, al estar cada nodo conectado a los otros 49 de la componente gigante correspondiente.
+	\vspace{0.5cm}
+
+	Tras esto, se aplica un \texttt{REDO-LAYOUT} para agrupar ambas componentes gigantes por separado, y se desactiva la opción de \texttt{KEEP-SEPARATE}. En ese momento, solo es necesario un clic en añadir una nueva arista, \texttt{ADD-ONE-EDGE}, para mezclar las dos componentes gigantes.
+	\vspace{0.5cm}s
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{juntas.png}
+		\caption{Conexión que une ambas componentes gigantes.}
+		\label{fig:juntas}
+	\end{figure}
+	\vspace{0.2cm}
+	
+	\item \textbf{¿Tiene sentido que los grafos aleatorios solo generen una componente gigante?}
+	\vspace{0.3cm}
+
+	En este caso, como se ha podido comprobar, cuando los nodos dentro de cada componente gigante ya están completamente conectados y se desactiva la opción de mantenerlas por separado, la siguiente conexión va a ser entre nodos de componentes distintas. Esto provoca la unión de ambas componentes, formándose así una única componente gigante que incluye a los dos tipos de nodos.
+
+\end{enumerate}
+
+\section{Componente Gigante de un Retículo 2D}
+
+\begin{enumerate}
+	\item \textbf{¿Existe un valor crítico de p a partir del cual se forma una componente gigante?}
+	\vspace{0.3cm}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{valorcritico.png}
+		\caption{Variación del valor de p.}
+		\label{fig:valorcritico}
+	\end{figure}
+	\vspace{0.2cm}
+
+	En este modelo, se puede ver como a partir del valor de p=0.5 aproximadamente, las múltiples componentes conexas pequeñas empiezan a conectarse entre sí y se forma la componente gigante, por lo que el valor crítico de p será de 0.5.
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,192 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{bm}
+
+\begin{document}
+%Portada
+\begin{titlepage}
+	\centering
+
+	{\LARGE \textbf{Redes y Sistemas Complejos} \par}
+	\vspace{1cm}
+
+	{\Large \textbf{Práctica 1:} \par}
+	\vspace{0.5cm}
+	{\large \textbf{Análisis Preliminar y Visualización Básica \\
+	de una Red con \textit{Gephi}} \par}
+	\vspace{1.5cm}
+
+	%Logo de la escuela
+	\includegraphics[width=0.9\textwidth]{logoUgr}
+	\vspace{1.5cm}
+
+	Autor: \\
+	Ana Aragón Jerónimo \\
+	anarajer@correo.ugr.es \\
+	74538388B 
+	\vspace{1cm}
+
+	{\large Curso 2025-2026 \par}
+	{\large Prof. Óscar Cordón García \par}
+	\vspace{1cm}
+
+	{\large Universidad de Granada \par}
+	{\large E. T. S. de Ingenierías Informática y de Telecomunicación \par}
+\end{titlepage}
+%índice
+\tableofcontents
+\newpage
+
+\section{Introducción}
+	\subsection{Descripción de la red}
+	
+	Para esta primera práctica se ha elegido la red \texttt{netscience.gml}, correspondiente a la red de coautoría entre científicos en el 	ámbito de teoría y experimentación de redes. Este conjunto de datos fue recopilado por M. Newman en mayo del 2006 a partir de las bibliografías de 2 artículos de revisión, siendo los siguientes:
+	\begin{itemize}
+		\item M. Newman, \textit{The structure and function of complex networks}, (SIAM Review 2003).
+		\item S. Boccaletti et al., \textit{Complex networks: Structure and dynamics}, (Physics Reports 2006).
+	\end{itemize}	
+	\vspace{0.5cm}	
+
+	A partir de estas referencias se identificaron los autores y las colaboraciones entre estos, además de añadirse manualmente otras referencias adicionales para actualizar la red de coautoría. 
+	\vspace{0.5cm}
+
+	Esta red se ha escogido de entre las disponibles en el repositorio de Mark Newman, \url{http://www-personal.umich.edu/~mejn/netdata/}. La elección de esta red en concreto se ha debido a que se trata de un ejemplo pionero recopilado por uno de los científicos más destacados en el ámbito de las redes complejas: \texttt{Mark Newman}. Adicionalmente, esta red cuenta con más de mil nodos, por lo que hace su estudio más interesante al explorar una estructura de red más compleja y extensa.
+	\vspace{0.5cm}
+
+	El archivo se encuentra en formato \texttt{.gml}, similar a GraphML, con una estructura más sencilla. Además, es uno de los formatos compatibles con la herramienta de \textit{Gephi}, ya que al entrar en esta, simplemente se abre el fichero de extensión \texttt{.gml} con la opción \textit{Abrir} del menú \textit{Archivo} y aparecerá una ventana de importación, conocida como \textit{wizard}, que importa directamente la información del archivo, por lo que si todo está correctamente, al aceptar ya se puede empezar a trabajar con la red dada.
+	\vspace{0.5cm}
+
+	A continuación, se mostrará cómo es esta red de coautoría con más detalle, incluyendo su visualización completa, la componente gigante y los datos para su posterior análisis.
+
+	\subsection{Visualización de la red}
+	Siguiendo las recomendaciones especificadas en la práctica, se ha utilizado el algoritmo de \textit{Force Atlas 2} y además se han marcado las opciones de \textit{Disuadir Hubs} y \textit{Evitar el solapamiento}. También se ha fijado un valor de 10 en la \textit{Gravedad} y un valor de 7 en el \textit{Escalado}. Todo esto contribuye a una mejor visualización de la red dada.
+	\vspace{0.5cm}
+
+	Continuando con las decisiones estéticas, tanto el color como el tamaño de los nodos se han ajustado en función del grado de cada nodo. En el caso del tamaño, los valores van desde 20 hasta 120, mientras que la escala de colores va desde el azul hasta el rojo, pasando por el amarillo. Los nodos con apenas conexiones serán los que tengan el menor tamaño (20) y un color azulado, aquellos nodos con un numero medio de conexiones tendrán aproximadamente un tamaño en torno al 70 y un color amarillo, y por último, los nodos con mayor número de conexiones dentro de la red tendrán un tamaño considerable (120 como máximo) con un color rojizo.
+	\vspace{0.5cm}
+
+	Por último, se han colocado etiquetas para cada nodo, de manera que se pueda identificar a cada autor con su nodo correspondiente, ajustando su tamaño en función del tamaño del nodo al que pertenezca cada una.
+
+		\subsubsection{Visualización de la red completa}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{redCompleta}
+			\caption{Red completa de coautoría}
+			\label{fig:redCompleta}
+		\end{figure}	
+
+		\subsubsection{Visualización de la componente gigante}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{compGigante}
+			\caption{Componente gigante de la red de coautoría}
+			\label{fig:compGigante}
+		\end{figure}	
+
+	\subsection{Tabla de valores}
+
+	\begin{table}[H]
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|l|c|}
+	\hline
+	\textbf{Medida} & \textbf{Valor} \\ \hline
+	Número de nodos $\mathbf{N}$ & 1589 \\ \hline
+	Número de enlaces $\mathbf{L}$ & 2742 \\ \hline
+	Número máximo de enlaces $\mathbf{L_{max}}$ & 1261666 \\ \hline
+	Densidad $\mathbf{D = L/L_{max}}$ & 0,002 \\ \hline
+	Grado medio $\mathbf{<k>}$ & 3,451 \\ \hline
+	Diámetro $\mathbf{d_{max}}$ & 17 \\ \hline
+	Distancia media $\mathbf{d}$ & 5,823 \\ \hline
+	Coeficiente medio de clustering $\mathbf{<C>}$ & 0,878 \\ \hline
+	Número de componentes conexas & 396 \\ \hline
+	Número de nodos componente gigante $\mathbf{N_{cg}}$ & 379 \\ \hline
+	\% de nodos componente gigante $\mathbf{N_{cg}}$ & 23,85\% \\ \hline
+	Número de enlaces componente gigante $\mathbf{L_{cg}}$ & 914 \\ \hline 
+	\% de enlaces componente gigante $\mathbf{L_{cg}}$ & 33,33\% \\ \hline
+
+	\end{tabular}
+	\caption{Principales medidas de la red \texttt{Coauthorships in network science}.}
+	\label{tab:medidas}
+	\end{table}
+
+	\subsection{Gráficos}
+
+		\subsubsection{Distribución de grados}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{degree-distribution}
+			\caption{Gráfico de la distribución de grados}
+			\label{fig:distribGrados}
+		\end{figure}	
+
+		\subsubsection{Distribución de coeficiente de clustering}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{clustering-coefficient}
+			\caption{Gráfico de la distribución de coeficiente de clustering}
+			\label{fig:distribCoefClustering}
+		\end{figure}	
+
+	\vspace{0.5cm}
+
+\section{Análisis de la red}
+
+La red de coautoría, como se puede ver en la tabla de valores, presenta un total de $\mathbf{N=1589}$ nodos y $\mathbf{L=2742}$ enlaces. La densidad resultante es muy baja, $\mathbf{D=0,002}$, por lo que al ver esta relación entre el número de enlaces y el número de enlaces máximos, se observa que se trata de una red poco conectada.
+\vspace{0.5cm}
+
+El grado medio es $\mathbf{<k>=3,451}$, lo que significa que, en promedio, cada autor colabora con otros 3-4 autores. Observando el gráfico de la distribución de grados, se verifica la afirmación anterior de que se trata de una red poco conectada, al tener la mayoría de los autores pocas conexiones, aunque también existen otros autores con un número considerable de colaboraciones, denominados hubs, siendo el más destacado \texttt{BARABASI, A}, con un grado de $\mathbf{<k>=34}$. Esto es debido a la propiedad libre de escala \textit{(scale-free)}, muy presente en redes reales, como lo es esta red de colaboración científica.
+\vspace{0.5cm}
+
+En cuanto a las distancias en esta red, hay una distancia media de $\mathbf{d=5,823}$ y un diámetro de $\mathbf{d_{max}=17}$.  Estos valores reflejan que, a pesar de que la red es extensa, es posible alcanzar a la mayoría de los autores en unos pocos pasos intermedios, lo cual está relacionado con la propiedad de mundos pequeños \textit{small-world}, siendo también común en las redes reales. También cabe mencionar que el radio de la red resulta ser $\mathbf{r=0}$, por lo que al menos un nodo se encuentra aislado, como es el caso, por ejemplo, de \texttt{ALBA, R}, entre otros.
+\vspace{0.5cm}
+
+Desde el punto de vista de la conectividad, la red se encuentra muy fragmentada, con un total de $\mathbf{396}$ componentes conexas. Al visualizar la componente gigante, agrupa únicamente el $\mathbf{23,85\%}$ de los nodos de la red: 379 de los 1589, y un $\mathbf{33,33\%}$ del total de los enlaces: 914 de los 2742. El hecho de que la componente gigante no represente a la mayoría de la red quiere decir que hay mucha dispersión y existen un gran número de pequeños grupos de autores conectados entre sí o aislados.
+\vspace{0.5cm}
+
+El coeficiente medio de clustering es muy elevado, $\mathbf{<C>=0,878}$, lo cual significa que los coautores de un autor específico suelen estar fuertemente conectados entre ellos, es decir, suelen colaborar también entre ellos. Esto se corrobora al observar el gráfico de distribución de coeficiente de clustering, en el que muchos nodos presentan valores muy altos, cercanos al 1.
+\vspace{0.5cm}
+
+\section{Referencias bibliográficas}
+
+\begin{thebibliography}{9}
+
+\bibitem{newman2003}
+ M. Newman, 
+\textit{The structure and function of complex networks}, (SIAM Review 2003).
+		
+\bibitem{boccaletti2006}
+S. Boccaletti, V. Latora, Y. Moreno, M. Chavez, D. U. Hwang,
+\textit{Complex networks: Structure and dynamics}, (Physics Reports 2006).
+
+\bibitem{madridasd}
+J. M. Buldú,
+\textit{Mark Newman, el hub en la sombra},
+Blog \textit{Las Redes Complejas sin complejos},
+\texttt{www.madridasd.org}, 1 de junio de 2012. \\
+Disponible en: \url{https://www.madrimasd.org/blogs/redes-complejas/2012/06/01/715/}
+
+\bibitem{posterNewman}
+M. Newman,
+\textit{Collaborations Between Network Scientists},
+University of Michigan, 4 de mayo de 2006. \\
+Disponible en: \url{https://websites.umich.edu/~mejn/centrality/poster.pdf}
+
+\end{thebibliography}
+
+\end{document}
+	
+
+	

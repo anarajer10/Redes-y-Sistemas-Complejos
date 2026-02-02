@@ -1,0 +1,393 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{bm}
+
+\begin{document}
+%Portada
+\begin{titlepage}
+	\centering
+
+	{\LARGE \textbf{Redes y Sistemas Complejos} \par}
+	\vspace{1cm}
+
+	{\Large \textbf{Práctica 2 - Parte 2:} \par}
+	\vspace{0.5cm}
+	{\large \textbf{Modelos \textit{NetLogo}: \\
+	Redes aleatorias}\par}
+	\vspace{1cm}
+
+	%Logo de la escuela
+	\includegraphics[width=0.9\textwidth]{logoUgr}
+	\vspace{1cm}
+
+	Autor: \\
+	Ana Aragón Jerónimo \\
+	anarajer@correo.ugr.es \\
+	74538388B 
+	\vspace{1cm}
+
+	{\large Curso 2025-2026 \par}
+	{\large Prof. Óscar Cordón García \par}
+	\vspace{1cm}
+
+	{\large Universidad de Granada \par}
+	{\large E. T. S. de Ingenierías Informática y de Telecomunicación \par}
+\end{titlepage}
+
+%índice
+\tableofcontents
+\newpage
+
+\section{Introducción}
+
+Como se ha visto en el \texttt{Tema 5: Modelos de Redes}, y concretamente en el apartado {5-1: Modelos de Redes Aleatorias}, los modelos de grafos aleatorios de Erdös-Rényi (ER) sirven como base teórica, pero a menudo carecen de ciertas propiedades presentes en las redes del mundo real, como la presencia de nodos altamente conectados (\textit{hubs}).
+\vspace{0.5cm}
+
+En esta segunda parte de la segunda práctica se va a hacer uso nuevamente de la herramienta \textit{NetLogo} para estudiar, en este caso, el realismo de diferentes modelos de redes en comparación con el modelo ER.
+\vspace{0.5cm}
+
+Para ello, se van a analizar 2 casos de estudio:
+\begin{enumerate}
+	\item \textbf{Modelos de Realismo en Grafos Aleatorios} \\ (\textit{RandomGraphs.nlogo}), que incluye los modelos de:
+	\begin{itemize}
+		\item Introducción.
+		\item Geográfico Estático.
+		\item Encuentros Aleatorios.
+		\item Crecimiento.
+	\end{itemize}
+	\item \textbf{Distribución de Grados en Redes Aleatorias} \\ (\textit{ErdosRenyiDegDist.nlogo}).
+\end{enumerate}
+\vspace{0.5cm}
+
+Cada caso permite observar cómo varían propiedades como la distancia media, los agrupamientos formados (tríadas cerradas) y la distribución de grados bajo diferentes mecanismos de formación de enlaces.
+\vspace{0.5cm}
+
+\newpage
+
+\section{Modelos de Realismo en Grafos Aleatorios}
+
+\subsection{Modelo de Introducción (\textit{Introduction model})}
+
+\textbf{En relación a ER, el modelo de introducción tiene:}
+\begin{itemize}
+	\item Más aristas.
+	\item Más tríadas cerradas.
+	\item Un camino mínimo medio más largo.
+	\item Un grado más irregular.
+	\item Una componente gigante más pequeña con valores bajos de $p$.
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Intro}
+        \caption{Red de \textit{Erdös-Renyi} (100 nodos)}
+        \label{ER-Intro}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Intro}
+        \caption{Red de \textit{Introducción} (100 nodos)}
+        \label{Intro}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red de \textit{Introducción}.}
+    \label{cmpintrer}
+\end{figure}
+
+Tras realizar varias pruebas, la componente gigante en el modelo \textit{Introduction} con valores bajos de $p$ es más pequeña que la del modelo \textit{ER}: en las imágenes de arriba se puede ver claramente, por ejemplo, como el tamaño de la componente gigante en \textit{ER} es de $97$ mientras que en \textit{Introduction} es de $71$.
+\vspace{0.5cm}
+
+Por otro lado, el grado medio de \textit{Introduction} no difiere mucho, llendo de un mínimo de $2.96$ a un máximo de $3$ en las pruebas realizadas. Y el modelo de \textit{ER}, en cambio, puede ir desde valores más bajos como $2.58$ a otros valores más altos, como por ejemplo, $3.36$, por lo que se puede llegar a la conclusión de que el grado medio del modelo \textit{ER} difiere más de una instancia a otra, convirtiéndose en un grado medio más irregular con respecto al del modelo de \textit{Introduction}.
+\vspace{1cm}
+
+Respecto al camino mínimo medio, tras varias pruebas, en el caso de \textit{ER} gira en torno a $4$ (pudiendo ir del $3.7$ en algunos casos hasta a $4.5$ en otros), mientras que en \textit{Introduction} varía más, pero muchas de las veces siendo de igual o mayor tamaño que en el de \textit{ER}, por lo que se puede decir que en \textit{Introduction} los camino mínimos medios son más largos.
+\vspace{0.5cm}
+
+Para las 2 últimas opciones de la pregunta, se va a mostrar otro ejemplo de iteraciones, pero esta vez con un número menor de nodos para poder apreciar mejor las aristas que se forman en ambos modelos:
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Intro2}
+        \caption{Red de \textit{Erdös-Renyi} (20 nodos)}
+        \label{ER-Intro}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Intro2}
+        \caption{Red de \textit{Introducción} (20 nodos)}
+        \label{Intro}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red de \textit{Introducción} con un número menor de nodos.}
+    \label{cmpintrer}
+\end{figure}
+
+Con un número menor de nodos, se puede ver que el modelo de \textit{Introduction} no parece tener más aristas que el de \textit{ER}, de hecho tras varias iteraciones en ambos modelos se ha podido visualizar cómo parece ser al revés, que en muchas de las instancias es el modelo de \textit{ER} es el que tiene más aristas.
+\vspace{0.5cm}
+
+Por último, en relación con las aristas, a pesar de lo mencionado anteriormente, se suelen formar más tríadas cerradas en el modelo de \textit{Introduction}. En las imágenes de arriba se puede ver claramente una tríada en la del modelo de \textit{Introduction} a pesar de tener un número menor de aristas a priori, y como, por el contrario, en el modelo de \textit{ER} no parece haber ninguna formada aunque cuente con un número mayor de aristas. Tras haber hecho varias ejecuciones en ambos modelos, aunque a veces se formen tríadas en el de \textit{ER}, suelen aparecer con mayor frecuencia en el de \textit{Introduction}.
+\vspace{0.5cm}
+
+\newpage
+
+\subsection{Modelo Geográfico Estático (\textit{Static geographical model})}
+
+\textbf{En relación a ER, el modelo geográfico estático tiene:}
+\begin{itemize}
+	\item Un camino mínimo medio más largo.
+	\item Un camino mínimo medio más corto.
+	\item Una distribución de grados más acotada.
+	\item Una distribución de grados más amplia.
+	\item Una componente gigante más pequeña con un número pequeño de vecinos.
+	\item Una componente gigante más grande con un número pequeño de vecinos.
+\end{itemize}
+
+Al igual que en apartados anteriores, para resolver el ejercicio se va a realizar una comparativa entre ambos modelos, pero en este caso, hay que poner el \textbf{prob-or-num?} en \texttt{off} para poder comparar ambos modelos, de manera que el modelo ER pueda funcuonar con el número de vecinos también.
+\vspace{0.5cm}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Geo}
+        \caption{Red de \textit{Erdös-Rényi} \\ (100 nodos)}
+        \label{ER-Geo}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Geo}
+        \caption{Red \textit{Geográfica Estática} \\ (100 nodos)}
+        \label{Geo}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red \textit{Geográfica Estática}.}
+    \label{cmpintrer}
+\end{figure}
+
+En primer lugar, se va a analizar el camino mínimo medio en ambos modelos: en el de \textit{ER} gira en torno a $4$ (pudiendo ir del $3.7$ en algunos casos hasta a $4.4$ en otros), mientras que en el caso del modelo \textit{Geográfico Estático} salen caminos mínimos medios mucho mayores. Tan solo hay que fijarse en una de las ejecuciones realizadas en ambos modelos en las imágenes de arriba, en las que los caminos mínimos medios son, en el caso de \textit{ER} de $4.1$, y en el caso de \textit{Static Geographic} de $9.6$. Con esto se puede concluir que el modelo \textit{Geográfico Estático} tiene un camino mínimo medio más largo que el de \textit{ER}.
+\vspace{0.5cm}
+
+Pasando a la distribución de grados, de nuevo se puede ver en las imágenes anteriores, en las que se pueden ver los rangos de los valores de los grados. En la imagen de la izquierda, correspondiente al modelo de \textit{ER}, los posibles valores de grado van del $0$ al $7$, mientras que en la imagen de la derecha, la del modelo \textit{Geográfico Estático}, tan solo abordan los valores del $3$ al $6$, y tras varias ejecuciones más se ha podido verificar que el modelo \textit{Geográfico Estático} tiene una distribución de grados más acotada con respecto a \textit{ER}.
+\vspace{0.5cm}
+
+Por último, respecto a la componente gigante con un número pequeño de vecinos, se ha optado por realizar una serie de ejecuciones pero esta vez con un único vecino en lugar de 3:
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_GeoV}
+        \caption{Red de \textit{Erdös-Rényi} \\ (1 vecino)}
+        \label{ER-GeoV}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{GeoV}
+        \caption{Red \textit{Geográfica Estática} \\ (1 vecino)}
+        \label{GeoV}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red \textit{Geográfica Estática} con un único vecino.}
+    \label{cmpintrer}
+\end{figure}
+
+Al bajar el número de vecino a uno único, se aprecia de forma más clara que la componente gigante, en la mayoría de las ejecuciones, es de mayor tamaño en el modelo de \textit{ER}. De ejemplo están las imágenes de arriba, en las que la componente gigante es, en el modelo \textit{ER} de tamaño $17$, y en el modelo \textit{Static Geographical} de tamaño $6$.
+\vspace{0.5cm}
+
+\newpage
+
+\subsection{Encuentros Aleatorios (\textit{Random Encounters})}
+
+\textbf{En relación a ER, el modelo de encuentros aleatorios tiene:}
+\begin{itemize}
+	\item Más tríadas cerradas.
+	\item Menos tríadas cerradas.
+	\item Una componente gigante más pequeña con un número pequeño de vecinos.
+	\item Una componente gigante más grande con un número pequeño de vecinos.
+\end{itemize}
+
+Para poder ver mejor la formación de tríadas en el modelo \textit{ER} en este caso, se ha aplicado el botón de \texttt{redo layout}. También se ha bajado el número de nodos a $20$ para poder tener una visión más clara de todas las aristas y sus conexiones:
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Random}
+        \caption{Red de \textit{Erdös-Rényi} \\ (20 nodos)}
+        \label{ER-Random}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{RandomEnc}
+        \caption{Red de \textit{Encuentros Aleatorios} \\ (20 nodos)}
+        \label{RandomEnc}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red de \textit{Encuentros Aleatorios}.}
+    \label{cmpintrer}
+\end{figure}
+
+Se puede ver cómo parece haber más tríadas cerradas en el modelo de \textit{Random Encounter}, teniendo que ver con la lógica detrás de este modelo, al ir moviéndose las personas para interactuar y crear nuevas conexiones con otras cercanas en cada momento. Aunque en estas imágenes pueda parecer a priori que tengan el mismo número de tríadas, a pesar de que en ambas la componente gigante es del mismo tamaño (de 19, quedando un nodo aislado), el camino mínimo medio es mayor en el modelo de \textit{Encuentros Aleatorios}, lo cual se puede deber a la formación de más agrupaciones cerradas (como por ejemplo, tríadas cerradas) y menos conexiones globales directas.
+\vspace{0.5cm}
+
+En cuanto a la componente gigante con un número pequeño de vecinos, se ha optado por realizar una serie de ejecuciones pero esta vez con un único vecino en lugar de 3:
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Random1}
+        \caption{Red de \textit{Erdös-Rényi} \\ (100 nodos y 1 vecino)}
+        \label{ER-Random}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{RandomEnc1}
+        \caption{Red de \textit{Encuentros Aleatorios} \\ (100 nodos y 1 vecino)}
+        \label{RandomEnc}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red de \textit{Encuentros Aleatorios} con un único vecino.}
+    \label{cmpintrer}
+\end{figure}
+
+Con un único vecino, se puede ver cómo el tamaño de la componente gigante es mayor en muchas de las ejecuciones del modelo \textit{ER}. Uno de los ejemplos de ejecuciones en ambos modelos es el mostrado en las imágenes de arriba, en las que la componente gigante es de tamaño $27$ en el modelo de \textit{ER} y de tamaño $7$ en el de \textit{Encuentros Aleatorios}.
+
+\newpage
+
+\subsection{Modelo de Crecimiento (\textit{Growth model})}
+
+\textbf{En relación a ER, el modelo de crecimiento tiene:}
+\begin{itemize}
+	\item Más hubs.
+	\item Menos hubs.
+	\item Una componente gigante más pequeña con un número pequeño de vecinos.
+	\item Una componente gigante más grande con un número pequeño de vecinos.
+\end{itemize}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Growth}
+        \caption{Red de \textit{Erdös-Rényi} (100 nodos)}
+        \label{ER-Growth}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Growth}
+        \caption{Red de \textit{Crecimiento} (100 nodos)}
+        \label{Growth}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red de \textit{Crecimiento}.}
+    \label{cmpintrer}
+\end{figure}
+
+Observando la gráfica de distribución de grados en las imágenes anteriores, se puede ver como apenas hay nodos de grado alto del rango de valores (de $0$ a $8$), es decir, hay una franja muy pequeña de nodos de grado medio de entre $7$ y $8$ en el modelo de \textit{Erdös-Rényi}. Mientras que, por el otro lado, el modelo de \textit{Crecimiento} tiene un rango de valores del $0$ al $11$, en el que sigue habiendo pocos nodos de grados mayores (al tratarse de hubs), pero más que en el de \textit{ER}, por lo que se puede deducir que el modelo de \textit{Crecimiento} tiene más hubs.
+\vspace{0.5 cm}
+
+En cuanto a la componente gigante con un número pequeño de vecinos, se ha optado por realizar una serie de ejecuciones de nuevo pero esta vez con un único vecino:
+\newpage
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{ER\_Growth1}
+        \caption{Red de \textit{Erdös-Rényi} (1 vecino)}
+        \label{ER-Growth}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Growth1}
+        \caption{Red de \textit{Crecimiento} (1 vecino)}
+        \label{Growth}
+    \end{subfigure}
+    \caption{Comparación de una red \textit{Erdös-Renyi} con una red de \textit{Crecimiento} con un único vecino.}
+    \label{cmpintrer}
+\end{figure}
+
+Tras haber cambiado el número de vecinos a uno, se puede apreciar como el número del tamaño de la componente gigante es mayor en el caso de la red de \textit{Crecimiento}. Se puede ver en el ejemplo de arriba, en el cual el tamaño de la componente gigante es de $19$ en el modelo de \textit{Erdös-Rényi} mientras que en el modelo de \textit{Growth} es de $36$.
+\vspace{0.5cm}
+
+\newpage
+
+\section{Distribución de Grados en Redes Aleatorias}
+
+\textbf{Pureba a variar la densidad de la red. ¿Cómo se ve afectado el tamaño de la componente gigante? ¿Es la transición gradual o repentina en función de la densidad de la red?}
+\vspace{0.5cm}
+
+Para responder a esta pregunta se va a ir cambiando la densidad de la red modificando la probabilidad p de haber una conexión (\textit{link-prob}). A continuación se van a ver 3 casos, siendo los 3 con 100 nodos y con un único vecino. Cada uno de los casos muestra una probabilidad distinta: $0.01$, $0.03$ y $0.05$.
+\vspace{0.5cm}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{p1}
+        \caption{Red de \textit{Probabilidad de 0.01} (1 vecino)}
+        \label{p1}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{p1redo}
+        \caption{Red de \textit{Probabilidad de 0.01 - redo layout} (1 vecino)}
+        \label{p1-redo}
+    \end{subfigure}
+    \caption{Pruebas de densidad de la red con probabilidad 0.01 y 1 vecino.}
+    \label{cmpintrer}
+\end{figure}
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{p3}
+        \caption{Red de \textit{Probabilidad de 0.03} (1 vecino)}
+        \label{p3}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{p3redo}
+        \caption{Red de \textit{Probabilidad de 0.03 - redo layout} (1 vecino)}
+        \label{p3-redo}
+    \end{subfigure}
+    \caption{Pruebas de densidad de la red con probabilidad 0.03 y 1 vecino.}
+    \label{cmpintrer}
+\end{figure}
+
+\newpage
+
+\begin{figure}[!h]
+    \centering
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{p5}
+        \caption{Red de \textit{Probabilidad de 0.05} (1 vecino)}
+        \label{p5}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{p5redo}
+        \caption{Red de \textit{Probabilidad de 0.05 - redo layout} (1 vecino)}
+        \label{p5-redo}
+    \end{subfigure}
+    \caption{Pruebas de densidad de la red con probabilidad 0.05 y 1 vecino.}
+    \label{cmpintrer}
+\end{figure}
+
+Se puede observar como conforme aumenta la probabilidad de formación de un enlace entre 2 nodos, aumenta a su vez el tamaño de la componente gigante. Con una probabilidad más pequeña, de $0.01$ en concreto, la componente gigante tiene un tamaño de $11$. Cuando se aumenta esa probabilidad de formar una conexión a $p=0.03$, la componente gigante cambia considerablemente de tamaño, pasando a ocupar casi toda la red con un tamaño de $96$. Por último, al aumentar $p$ de nuevo a $0.05$ la componente gigante pasa a ser de $99$, conteniendo a toda la red a excepción de un único nodo aislado.
+\vspace{0.5cm}
+
+De esto se puede determinar que no es necesario aumentar mucho la probabilidad de formar un enlace para obtener una componente gigante que ocupe más de la mitad de la red, debido a que hay un cambio significativo del tamaño entre las probabilidades de $p=0.01$ y $p=0.03$, e incluso haciendo más pruebas, también pasa a ocupar más de la mitad de la red con una probabilidad menor de $p=0.02$.
+\vspace{0.5cm}
+
+También cabe mencionar que la distribución de grados cambia conforme se va aumentando la probabilidad, partiendo de una gráfica de distribución parecida a una libre de escala y transformándose en una con forma de campana de Gauss al tener una probabilidad mayor.
+\vspace{0.5cm}
+ 
+\end{document}

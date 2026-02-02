@@ -1,0 +1,305 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{booktabs}
+
+\begin{document}
+%Portada
+\begin{titlepage}
+	\centering
+
+	{\LARGE \textbf{Redes y Sistemas Complejos} \par}
+	\vspace{1cm}
+
+	{\Large \textbf{Práctica 4:} \par}
+	\vspace{0.5cm}
+	{\large \textbf{Caso Práctico de Análisis y Evaluación de Redes} \par}
+	\vspace{1.5cm}
+
+	%Logo de la escuela
+	\includegraphics[width=0.9\textwidth]{logoUgr}
+	\vspace{1.5cm}
+
+	Autor: \\
+	Ana Aragón Jerónimo \\
+	anarajer@correo.ugr.es \\
+	74538388B 
+	\vspace{1cm}
+
+	{\large Curso 2025-2026 \par}
+	{\large Prof. Óscar Cordón García \par}
+	\vspace{1cm}
+
+	{\large Universidad de Granada \par}
+	{\large E. T. S. de Ingenierías Informática y de Telecomunicación \par}
+\end{titlepage}
+%índice
+\tableofcontents
+\newpage
+
+\section{Pregunta de investigación planteada y descripción}
+
+El dominio seleccionado para este caso práctico es el análisis de la propagación de la desinformación (Fake News) a través de la estructura social subyacente de la red de seguidores. Específicamente, el estudio se centra en el conjunto de datos \textbf{FakeNewsNet (BuzzFeed)}, que captura la red de seguimiento entre usuarios y la difusión de contenido etiquetado como real o falso.
+\vspace{0.3cm}
+
+\subsection{Pregunta de investigación}
+
+\begin{quote}
+¿Existe una polarización estructural en la red de seguidores, donde los hubs que difunden \textbf{fake news} tienen una centralidad y estructura comunitaria diferente a aquellos que difunden noticias reales?
+\end{quote}
+
+\subsection{Descripción del conjunto de datos}
+
+El análisis se fundamenta en el conjunto de datos \textbf{FakeNewsNet (BuzzFeed)}, que incluye la red de seguimiento entre usuarios y la actividad de difusión de noticias. El preprocesamiento asegura que cada nodo de usuario sea etiquetado (`label`) como `fake` (solo difundió noticias falsas), `real` (solo difundió noticias reales) o `hybrid` (difundió ambas). Esta etiqueta es fundamental para la evaluación de las comunidades.
+\vspace{0.5cm}
+
+Los conjuntos de datos originales se han obtenido a partir de repositorios de investigación de acceso abierto, concretamente disponibles en la plataforma de \textit{Kaggle}. Todo el procesamiento, limpieza y construcción de las redes se ha concentrado en un script de Python que emplea las librerías \texttt{pandas} para la manipulación y limpieza de datos, \texttt{networkx} para el modelado de grafos y la aplicación de métodos de poda, y \texttt{re} para la extracción de menciones a partir del texto de los tweets.
+\vspace{0.5cm}
+
+\section{Estructura de las redes}
+
+El grafo base es la Red de Seguidores (\texttt{G\_follow}), la cual es un grafo \texttt{dirigido} donde una arista ($u \to v$) representa que el usuario $u$ sigue al usuario $v$. Para el análisis, se ha definido una red reducida de trabajo:
+
+\subsection{1. Red de Análisis principal: poda K-Core + Hubs}
+
+El grafo completo de seguidores es demasiado grande para un análisis estructural y visualización significativos. Por ello, se ha aplicado una \textbf{estrategia combinada de poda} para aislar el núcleo de influencia, preservando la Componente Conexa Fuerte y los nodos más relevantes.
+
+\begin{itemize}
+    \item \textbf{Subgrafo Activo}: Se reduce inicialmente el grafo a los usuarios que han participado activamente en la difusión de noticias.
+    \item \textbf{Núcleo K-Core}: Se aplica una poda de \textbf{K-Core con $k=100$} al subgrafo no dirigido para identificar el núcleo estructural denso.
+    \item \textbf{Selección de Hubs}: Se identifican los $\mathbf{5}$ \textit{hubs} con mayor grado de entrada dentro del K-Core.
+    \item \textbf{Inclusión de Vecinos}: El grafo final \textbf{G\_viz} incluye esos $\mathbf{5}$ hubs y todos sus vecinos a distancia 1 (seguidores y seguidos).
+\end{itemize}
+\vspace{0.5cm}
+
+La red inicial de seguidores (pre-procesamiento con el script en Python) constaba de $634750$ aristas y $15257$ nodos. La aplicación sucesiva de la poda por participación activa, la extracción del \texttt{K-Core} con $k=100$ y la focalización en los vecinos directos de los $\mathbf{5}$ hubs más influyentes ha sido esencial. 
+\vspace{0.5cm}
+
+El grafo resultante, y objeto principal de estudio, tiene aproximadamente $\mathbf{3656}$ nodos y $\mathbf{169662}$ aristas. Esta gran reducción conserva la estructura del núcleo de influencia de la red, permitiendo el cálculo efectivo de métricas de centralidad y la visualización de la estructura comunitaria sin perder el contexto de polarización.
+\vspace{0.5cm}
+
+\section{Valores de las métricas de análisis de las redes}
+
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|l|c|}
+	\hline
+	\textbf{Medida} & \textbf{Valor} \\ \hline
+	Número de nodos $\mathbf{N}$ & 3656 \\ \hline
+	Número de enlaces $\mathbf{L}$ & 169662 \\ \hline
+	Número máximo de enlaces $\mathbf{L_{max}}$ & 13362680 \\ \hline
+	Densidad $\mathbf{D = L/L_{max}}$ & 0,0126 \\ \hline
+	Grado medio $\mathbf{<k>}$ & 46,406 \\ \hline
+	Diámetro $\mathbf{d_{max}}$ & 6 \\ \hline
+	Distancia media $\mathbf{d}$ & 2,249 \\ \hline
+	Coeficiente medio de clustering $\mathbf{<C>}$ & 0,126 \\ \hline
+	\end{tabular}
+	\caption{Principales medidas de la red social dirigida creada.}
+	\label{tab:medidas}
+	\end{table}
+
+
+\section{Gráficas}
+
+\subsection{Distribución de grados}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{degree-distribution.png}
+			\caption{Gráfico de la distribución de grados}
+			\label{fig:distribGrados}
+		\end{figure}	
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{indegree-distribution.png}
+			\caption{Gráfico de la distribución de grados de entrada}
+			\label{fig:distribGradosEntrada}
+		\end{figure}	
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{outdegree-distribution.png}
+			\caption{Gráfico de la distribución de grados de salida}
+			\label{fig:distribGradosSalida}
+		\end{figure}	
+
+Se puede ver como en las 3 gráficas se puede ver que se trata de una red libre de escala, en la que unos pocos hubs dominan los grados más altos, llegando hasta casi 55, mientras que la gran mayoría tienen un grado bajo.
+\vspace{0.5cm}
+
+\subsection{Distribución de coeficiente de clustering}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{clustering-coefficient.png}
+			\caption{Gráfico de la distribución de coeficiente de clustering}
+			\label{fig:distribCoefClustering}
+		\end{figure}	
+
+Aunque no se visualice el gráfico del coeficiente de clustering, probablemente debido a que Gephi no puede manejar tantos enlaces a la vez, se pueden sacar algunas conclusiones, como que el coeficiente medio de clustering de la red es de $0,126$. Este valor es crucial porque, al compararlo con la densidad de la red ($\mathbf{D=0,0126}$), se observa que es unas diez veces superior al valor que se esperaría en una red aleatoria de tamaño y densidad parecidos. 
+\vspace{0.5cm}
+
+Esta disparidad es una característica definitoria de las redes de \textit{Mundo Pequeño} (Small World), lo que implica que la red no es uniforme, sino que exhibe una alta segregación local. Dicho de otra manera, existe una probabilidad del $12,6\%$ de que dos seguidores de un mismo usuario se sigan mutuamente, facilitando la formación de densas cámaras de eco o camarillas donde la información se refuerza y se propaga rápidamente a nivel local.
+\vspace{0.5cm}
+
+\section{Valores de las medidas de centralidad de las redes}
+
+El análisis de centralidad también se va a concentrar en el grafo reducido (\textbf{G\_viz}) para identificar los usuarios más influyentes (mayor In-Degree) y a los puentes clave (mayor Betweenness) en la difusión de noticias.
+
+\begin{table}[H]
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{l c c c}
+	\toprule
+	\textbf{Métrica} & \textbf{Nodo 1} & \textbf{Nodo 2} & \textbf{Nodo 3} \\ 
+	\midrule
+	ID del Nodo & 14332 & 13369 & 10828 \\
+	Etiqueta de Difusión & fake & fake & real \\
+	\midrule
+	Grado de Entrada (Absoluto) & 2004 & 1653 & 1253 \\
+	Centralidad de Grado (Norm.) & 0,6835 & 0,6084 & 0,5626 \\
+	\midrule
+	Centralidad de Intermediación (Norm.) & 0,2312 & 0,1154 & 0,0764 \\
+	\bottomrule
+	\end{tabular}
+	\caption{Top 3 de nodos por Centralidad de Grado de Entrada e Intermediación.}
+	\label{tab:centralidad}
+\end{table}
+
+Los resultados del Top 3 de nodos más centrales son cruciales. El nodo más influyente (ID 14332, etiqueta \texttt{fake}) ostenta una Centralidad de Grado normalizada de $\mathbf{0,6835}$ y, más significativamente, una Centralidad de Intermediación normalizada de $\mathbf{0,2312}$. Este valor de Intermediación indica que el $\mathbf{23,12\%}$ de los caminos más cortos en el núcleo de la red deben pasar por este actor, lo que le confiere un poder de control de flujo desproporcionado. 
+\vspace{0.5cm}
+
+De manera crítica, los dos nodos más influyentes en términos de popularidad y control de flujo son difusores de contenido \textbf{fake}. Aunque el tercer nodo más relevante (ID 10828, etiqueta \texttt{real}) también presenta una alta centralidad ($\mathbf{0,5626}$), su poder de Intermediación ($\mathbf{0,0764}$) es casi tres veces menor que el del principal nodo \texttt{fake}, evidenciando una asimetría estructural a favor de los actores que impulsan la desinformación.
+\newpage
+
+\section{Resultados de las comunidades detectadas}
+
+El análisis de las comunidades se ha hecho utilizando los métodos de Louvain y de Statitiscal Inference.
+\vspace{0.5cm}
+
+\textbf{Método de detección de comunidades con Louvain}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{comunidades.png}
+			\caption{Gráfico de la detección de comunidades por Louvain}
+			\label{fig:Louvain}
+		\end{figure}	
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{etiquetas.png}
+			\caption{Etiquetas del centro del grafo con la detección de comunidades por Louvain}
+			\label{fig:etiq}
+		\end{figure}	
+
+Con el método de detección de comunidades con Louvain se detectan 3 comunidades, aquellas con una etiqueta 'fake', otras con la etiqueta 'true' y unas últimas las cuales son híbridas, ya que tienen algunas la etiqueta de 'true' y otras la de 'false'. También se obtiene una modularidad de $0,223$. 
+\vspace{0.5cm}
+
+Este valor de modularidad es moderado, pero significativo, indicando que existe una estructura de cámaras de eco donde la conectividad interna es superior a la esperada al azar. El hecho de que las comunidades se alineen fuertemente con las etiquetas de difusión (fake/true) demuestra la existencia de una polarización estructural en el núcleo de la red.
+\vspace{0.5cm}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{modu.png}
+			\caption{Gráfico de la distribución de la modularidad por Louvain}
+			\label{fig:Modu}
+		\end{figure}
+
+Con esta gráfica se confirma que existen 3 grupos principales, sin haber mucha diferencia de tamaño entre ellas, especialmente entre los clusters 1 y 2.
+\vspace{0.5cm}
+
+\textbf{Método de detección de comunidades con Statitiscal Inference}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{comunidadesSta.png}
+			\caption{Gráfico de la detección de comunidades por Statitiscal Inference}
+			\label{fig:Statistical}
+		\end{figure}	
+
+Aquí se detectan erróneamente demasiadas comunidades, un total de 569, lo cual quiere decir que con el método de detección de comunidades con Statistical Inference no se llegan a hacer agrupamientos relevantes en la red. 
+\vspace{0.5cm}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{communities-size-distribution.png}
+			\caption{Gráfico de la distribución de la modularidad por Statitiscal Inference}
+			\label{fig:Modumala}
+		\end{figure}
+
+De este gráfico lo único que se concluye es la gran cantidad de clusters formados para el agrupamiento, destacando unos pocos con un tamaño superior a los del resto, pero el hecho de que existan tantos clusters significa que son muchos clústeres pequeños y compactos y que la separación, claramente, es muy ineficiente.
+\vspace{0.3cm}
+
+Cabe mencionar que se ha intentado hacer la detección de comunidades por el método de Girvan-Newman pero debido a la poca tolerancia de Gephi al gran número de enlaces que posee red ha resultado imposible.
+\vspace{0.5cm}
+
+\section{Visualizaciones obtenidas}
+
+	         \begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{comunidades.png}
+			\caption{Gráfico con la detección de comunidades}
+			\label{fig:Louvain}
+		\end{figure}	
+
+La visualización final con la detección de comunidades implementada (por el método de Louvain) hace ver que en el centro del grafo se colocan unos hubs con la etiqueta de 'fake' que pertenecen a una primera comunidad, de color morado, que también aparecen por toda la periferia del grafo. Mientras que rodeando a los hubs, hay una comunidad muy clara de color naranja a la derecha y otra comunidad de color verde a su izquierda.
+\vspace{0.5cm}
+
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.7\textwidth]{redBuzzFeed.png}
+			\caption{Gráfico por tamaño y color según el grado medio}
+			\label{fig:Buzzfeed}
+		\end{figure}	
+
+La visualización final de la red reducida \texttt{G\_viz} se ha realizado aplicando el algoritmo de layout \textbf{Fruchterman-Reingold}. Este algoritmo es óptimo para redes sociales, al minimizar los solapamientos y separar naturalmente los clusters densos. En esta visualización, el tamaño de los nodos se se basa en un rango de 10 a 40 para los nodos con mayor grado medio, lo que permite destacar visualmente a los \textit{hubs}. La coloración de los nodos, por otro lado, se ha aplicado de forma gradual, con los nodos más pequeños en tonos azules y los más grandes (los hubs) en tonos rojos, pasando por el amarillo en el medio.
+\vspace{0.5cm}
+
+Las medidas que se han configurado para la visualización con Fruchterman-Reingold han sido \textbf{Área: 10000.0}, una \textbf{Gravedad de 10.0} y una velocidad mínima, \textbf{Velocidad: 1.0}.
+\vspace{0.5cm}
+
+\section{Análisis de los resultados finales con otras redes existentes}
+
+\subsection{Respuesta a la Pregunta de Investigación}
+Los resultados obtenidos confirman que existe una polarización estructural clara, especialmente visible en la asimetría de centralidad a favor de los difusores de desinformación. La polarización se evidencia en la segregación de comunidades (Modularidad $\mathbf{Q = 0,223}$) y, de forma más crítica, en la centralidad. 
+\vspace{0.5cm}
+
+La prueba más contundente de la asimetría se puede ver en la centralidad de Intermediación (Tabla \ref{tab:centralidad}): el nodo más influyente (ID 14332, etiqueta \texttt{fake}) es un \textbf{cuello de botella crítico} que controla más del $\mathbf{23\%}$ de la comunicación en los caminos más cortos de la red. Esta capacidad de control de flujo está desproporcionadamente concentrada en los actores que difunden contenido \texttt{fake}, respondiendo directamente a la pregunta planteada: la centralidad y el control de flujo son significativamente mayores en los hubs de desinformación.
+\vspace{0.5cm}
+
+\subsection{Comparación con Redes Existentes}
+La red analizada se adhiere al modelo de una red de \textit{Mundo Pequeño Libre de Escala}. El bajo diámetro ($\mathbf{d_{max}=6}$) y la distancia media ($\mathbf{d=2,249}$) son consistentes con el efecto de \textit{Small World} reportado en redes sociales (Albert \& Barabasi, 2002). El hallazgo clave es la combinación de \textbf{Modularidad} y el \textbf{Control de Flujo Concentrado}. El valor de $Q=0,223$ sugiere que esta red es más "permeable" entre comunidades que otras cámaras de eco perfectas, pero esta aparente permeabilidad es superficial. 
+\vspace{0.5cm}
+
+El factor crítico que diferencia esta red de las redes sociales genéricas (como las redes de co-autoría o biológicas) es el enorme poder de Centralidad de Intermediación concentrado en los hubs \texttt{fake}. Mientras que en redes genéricas el control de flujo suele ser más distribuido, en la red de desinformación el flujo está altamente centralizado y es vulnerable al control de unos pocos actores, lo que fomenta la propagación viral y el aislamiento ideológico.
+\vspace{0.5cm}
+
+\section{Referencias bibliográficas}
+
+\begin{thebibliography}{9}
+
+\bibitem{FakeNewsNet} Shu, K., Sliva, A., Wang, S., Tang, J., \& Liu, H. (2017). FakeNewsNet: A Data Repository for Fake News Detection Research. (Referencia a los autores del conjunto de datos).
+
+\bibitem{KaggleData} Mdepak. \textit{FakeNewsNet Dataset (BuzzFeed)}. Disponible en Kaggle: \url{https://www.kaggle.com/datasets/mdepak/fakenewsnet/data}.
+
+\vspace{0.3cm}
+El resto del material consultado, como los métodos de visualización y de detección de comunidades, se encuentran en Prado.
+
+\end{thebibliography}
+
+\end{document}
+	
+
+	

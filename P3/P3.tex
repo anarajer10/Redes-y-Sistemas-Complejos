@@ -1,0 +1,664 @@
+\documentclass[a4paper, 11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{paracol}
+\usepackage{booktabs}
+
+\begin{document}
+%Portada
+\begin{titlepage}
+	\centering
+
+	{\LARGE \textbf{Redes y Sistemas Complejos} \par}
+	\vspace{1cm}
+
+	{\Large \textbf{Práctica 3:} \par}
+	\vspace{0.5cm}
+	{\large \textbf{Estudio Comparativo de Métodos para Poda y Visualización de Redes}}
+	\vspace{1.5cm}
+
+	%Logo de la escuela
+	\includegraphics[width=0.9\textwidth]{logoUgr}
+	\vspace{1.5cm}
+
+	Autor: \\
+	Ana Aragón Jerónimo \\
+	anarajer@correo.ugr.es \\
+	74538388B 
+	\vspace{1cm}
+
+	{\large Curso 2025-2026 \par}
+	{\large Prof. Óscar Cordón García \par}
+	\vspace{1cm}
+
+	{\large Universidad de Granada \par}
+	{\large E. T. S. de Ingenierías Informática y de Telecomunicación \par}
+\end{titlepage}
+%índice
+\tableofcontents
+\newpage
+
+\section{Introducción}
+
+En esta tercera práctica, el objetivo es estudiar y comparar distintos métodos de poda y visualización de redes mediante el uso del algoritmo \texttt{Pathfinder}.
+\vspace{0.5cm}
+
+La práctica se estructura en 2 partes principales, además de una sección opcional con el trabajo extra realizado.
+\vspace{0.5cm}
+
+Comenzando con la primera parte, se trabaja con redes científicas de tamaño pequeño (cienciogramas) creadas mediante la co-citación de categorías científicas a partir de datos reales disponibles en la base de datos \textit{Scopus} de la editorial \textit{Elsevier}.
+En esta fase se aplicará una de las variantes del algoritmo Pathfinder, en este caso \texttt{Binary Pathfinder}, con $r=\infty$ y distintos valores de $q = \{2,3,4,5,n-1\}$, los cuales determinan el grado de poda aplicado.
+\vspace{0.5cm}
+
+Para cada uno de los cienciogramas seleccionados se obtendrán métricas estructurales (número de enlaces, densidad y distancia media), con el propósito de analizar cómo varía la conectividad de la red a medida que aumenta el valor de $q$. Posteriormente, se realizarán visualizaciones comparativas empleando los algoritmos de distribución (layout) \texttt{Kamada-Kawai} (K-K) y \texttt{Fruchterman-Reingold} (F-R). Estas visualizaciones permitirán apreciar visualmente cómo la poda afecta a la topología de las redes y evaluar cuál de los métodos ofrece una representación más clara y estética.
+\vspace{0.5cm}
+
+La segunda parte está orientada al análisis de la eficiencia computacional de las distintas variantes del algoritmo Pathfinder cuando se aplican a redes de gran tamaño. Para ello, se van a generar redes aleatorias ponderadas de diferentes tamaños  ($n $= 500, 1000, 2000, 5000 y 10000 nodos) y se ejecutarán las 5 versiones siguientes del algoritmo Pathfinder: \texttt{Pathfinder (PF) original}, \texttt{Binary PF}, \texttt{Fast PF}, \texttt{MST-PF} (de baja complejidad) y \texttt{MST-PF} (práctico).
+\vspace{0.5cm}
+
+En este apartado hay que comparar los tiempos de ejecución de cada variante y estudiar su comportamiento en función del tamaño de la red y de su densidad. Además, se visualizarán 3 de las PFNETs resultantes correspondientes, siendo una de 2000, otra de 5000 y otra de 10000 nodos, utilizando un algoritmo de distribución adecuado, con el fin de analizar su estructura a gran escala.
+\vspace{0.7cm}
+
+Por último, se incluye una sección de extras opcionales, siendo una de las cosas extras la incorporación de nuevos algoritmos de visualización y la ampliación del número de cienciogramas a estudiar, escogiendo varias más, o por otro lado, la ampliación del tamaño de las redes aleatorias para analizar la escalabilidad de las variantes del algoritmo \texttt{Pathfinder}.
+\vspace{0.5cm}
+
+\section{Primera parte: Poda y Visualización de Redes Pequeñas}
+
+\subsection{Redes consideradas}
+Se han seleccionado 13 de los 20 cienciogramas disponibles, siendo la mayoría empleados en los artículos científicos donde se propusieron las variantes avanzadas de Pathfinder. Los cienciogramas escogidos son los siguientes:
+\vspace{0.5cm}
+
+\begin{paracol}{2}
+	\begin{itemize}
+		\item Argentina (2005)
+		\item Canada (2005)
+		\item China (2002)
+		\item Cuba (2004)
+		\item Cuba (2005)
+		\item Japan (2002)
+	\end{itemize}
+	\switchcolumn
+	\begin{itemize}
+		\item Spain (1996)
+		\item Spain (1998)
+		\item Spain (2002)
+		\item Spain (2004)
+		\item USA (2002)
+		\item Venezuela (2005)
+		\item World (2002)
+	\end{itemize}
+\end{paracol}
+
+\subsection{Resultados de la poda}
+Para cada cienciograma, se aplicó \texttt{Binary Pathfinder} con $r=\infty$ y cinco valores de $q$=\{2, 3, 4, 5 y n-1\}. Se muestran a continuación las tablas de resultados con número de enlaces, su densidad y la distancia media:
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Argentina (2005)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 17938 / 0,509  & 1,497 \\
+$q=2$ & 324 / 0,009 & 4,700 \\
+$q=3$ & 277 / 0,008 & 5,726 \\
+$q=4$ & 269 / 0,008 & 6,080 \\
+$q=5$ & 268 / 0,008 & 6,114 \\
+$q=n-1$ & 267 / 0,008 & 6,211 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Canada (2005)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 30574 / 0,740 & 1,260 \\
+$q=2$ & 340 / 0,008 & 4,993 \\
+$q=3$ &  301 / 0,007 & 5,932 \\
+$q=4$ & 290 / 0,007 & 6,734 \\
+$q=5$ & 287 / 0,007 & 7,789 \\
+$q=n-1$ & 287 / 0,007 & 7,789 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de China (2002)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 20661 / 0,618 & 1,383 \\
+$q=2$ & 306 / 0,009 & 4,983 \\
+$q=3$ & 268 / 0,008 & 5,986 \\
+$q=4$ & 262 / 0,008 & 6,823 \\
+$q=5$ & 260 / 0,008 & 7,593 \\
+$q=n-1$ & 260 / 0,008 & 7,593 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Cuba (2004)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 9518 / 0,340 & 1,694 \\
+$q=2$ & 285 / 0,010 & 4,407 \\
+$q=3$ & 255 / 0,009 & 5,271 \\
+$q=4$ & 249 / 0,009 & 5,606 \\
+$q=5$ & 247 / 0,009 & 5,975 \\
+$q=n-1$ & 247 / 0,009 & 5,975 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Cuba (2005)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 11306 / 0,381 & 1,647 \\
+$q=2$ & 306 / 0,010 & 4,477 \\
+$q=3$ & 266 / 0,009 & 5,031 \\
+$q=4$ & 262 / 0,009 & 5,215 \\
+$q=5$ & 258 / 0,009 & 5,542 \\
+$q=n-1$ & 258 / 0,009 & 5,542 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Japan (2002)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 21754 / 0,622 & 1,379 \\
+$q=2$ & 316 / 0,009 & 4,972 \\
+$q=3$ & 279 / 0,008 & 5,689 \\
+$q=4$ & 269 / 0,008 & 6,272 \\
+$q=5$ & 267 / 0,008 & 7,134 \\
+$q=n-1$ & 267 / 0,008 & 7,134 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Spain (1996)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 5967 / 0,203 & 1,965 \\
+$q=2$ & 394 / 0,013 & 4,547 \\
+$q=3$ & 313 / 0,011 & 5,878 \\
+$q=4$ & 303 / 0,010 & 6,684 \\
+$q=5$ & 300 / 0,010 & 6,987 \\
+$q=n-1$ & 300 / 0,010 & 6,987 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Spain (1998)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 12971 / 0,391 & 1,638 \\
+$q=2$ & 320 / 0,010 & 5,028 \\
+$q=3$ & 279 / 0,008 & 6,428 \\
+$q=4$ & 267 / 0,008 & 8,058 \\
+$q=5$ & 267 / 0,008 & 8,508 \\
+$q=n-1$ & 267 / 0,008 & 8,058 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Spain (2002)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 21807 / 0,628 & 1,372 \\
+$q=2$ & 320 / 0,009 & 4,792 \\
+$q=3$ & 274 / 0,008 & 5,829 \\
+$q=4$ & 265 / 0,008 & 6,546 \\
+$q=5$ & 263 / 0,008 & 6,870 \\
+$q=n-1$ & 263 / 0,008 & 6,870 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Spain (2004)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 24991 / 0,693 & 1,307 \\
+$q=2$ & 332 / 0,009 & 4,776 \\
+$q=3$ & 280 / 0,008 & 5,881 \\
+$q=4$ & 272 / 0,008 & 7,035 \\
+$q=5$ & 271 / 0,008 & 7,199 \\
+$q=n-1$ & 270 / 0,007 & 7,712 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de USA (2002)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 31292 / 0,825 & 1,175 \\
+$q=2$ & 314 / 0,008 & 5,226 \\
+$q=3$ & 287 / 0,008 & 6,295 \\
+$q=4$ & 279 / 0,007 & 7,531 \\
+$q=5$ & 277 / 0,007 & 7,603 \\
+$q=n-1$ & 275 / 0,007 & 9,168 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de Venezuela (2005)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 11643 / 0,365 & 1,653 \\
+$q=2$ & 344 / 0,011 & 4,629 \\
+$q=3$ & 280 / 0,009 & 6,198 \\
+$q=4$ & 273 / 0,009 & 6,587 \\
+$q=5$ & 272 / 0,009 & 6,815 \\
+$q=n-1$ & 272 / 0,009 & 6,815 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Resultados obtenidos en el cienciograma de World (2002)}
+\vspace{0.2cm}
+\resizebox{0.85\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Red} & \textbf{Número de enlaces} / \textbf{Densidad} & \textbf{Distancia media} \\
+\midrule
+Red original & 20154 / 0,852 & 1,148 \\
+$q=2$ & 280 / 0,012 & 4,938 \\
+$q=3$ & 233 / 0,010 & 6,236 \\
+$q=4$ & 223 / 0,009 & 6,937 \\
+$q=5$ & 220 / 0,009 & 7,190 \\
+$q=n-1$ & 217 / 0,009 & 7,698 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Análisis de los resultados}
+
+Tras analizar los resultados obtenidos de los 13 cienciogramas escogidos, se pueden apreciar una sere de patrones estructurales comunes sobre cómo afecta la poda mediante \textit{Binary Pathfinder} al ir cambiando $q$. Aunque cada red presenta características particulares, los efectos del algoritmo son consistentes en todos los casos.
+\vspace{0.2cm}
+
+En primer lugar se observa que las redes originales tienen una densidad elevada (de 0.6 para arriba), exceptuando varias que presentan una densidad algo más baja (en torno al 0.3), lo que demuestra que se tratan de redes de co-citación, las cuales normalmente se corresponden con estas densidades al colaborar mucho entre ellos e incluso formando grupos.
+\vspace{0.2cm}
+
+Tras aplicar \textit{Binary Pathfinder}, incluso con el valor mínimo de poda $q=2$ la reducción del número de enlaces es bastante considerable, al pasar en todos los cienciogramas de miles o decenas de miles de enlaces a tener centenas. A medida que se va incrementando el parámetro $q$ va disminuyendo ligeramente el número de enlaces, pero la reducción entre $q=2$ y $q=n-1$ es muy pequeña, lo cual hace ver que una vez preservados los caminos más relevantes, el aumento de $q$ afecta a muy pocos enlaces.
+\vspace{0.2cm}
+
+Con esto también se ve claramente una correlación negativa, ya que a medida que va aumentando el valor de $q$, la red va perdiendo enlaces, pero no de forma lineal. De hecho, se puede llegar a apreciar como en varios de estos cienciogramas, entre la poda con $q=5$ y $q=n-1$ no hay ningún enlace que se haya podado, indicando que se ha alcanzado la poda máxima ($q=5$ en la mayoría de los casos) en un número muy pequeño de podas.
+\vspace{0.2cm}
+
+En cuanto a la densidad, el cambio es también muy significativo, ya que se pasa de tener una densidad bastante grande (0.xxx) a una muy pobre (0.0xx o 0.00x). Esto refleja que el algoritmo de \textit{Binary Pathfinder}, al reducir enlaces, también afecta a la densidad del grafo, al haber menos conexiones (es decir, co-citaciones) entre los nodos.
+\vspace{0.2cm}
+
+Por último, respecto a la distancia media, el comportamiento es consistente con lo mencionado anteriormente, ya que conforme va aumentando el valor de la poda $q$, la distancia media lo hace a su vez. El aumento de la distancia es debido a que al eliminar los enlaces con caminos cortos redundantes, se tiene que recurrir a los enlaces restantes (menor número de conexiones), haciendo que las distancias que podría haber antes en un número menor de pasos se realicen ahora con otros caminos que hagan que el número de saltos sea mucho mayor, así como su distancia. Pero nuevamente, se estabiliza la distancia media en un número pequeño de poda $q$.
+\vspace{0.2cm}
+
+\subsection{Visualización de los cienciogramas}
+
+Se han escogido de los anteriores 13 cienciogramas los 2 siguientes: \textbf{USA (2002)} y \textbf{World (2002)}. De cada uno se van a representar 4 PFNETs correspondientes a los valores de $q = \{1, 2, 4, n-1\}$, utilizando los siguientes algoritmos de distribución: \texttt{Kamada-Kawai} (KK) y \texttt{Fruchterman-Reingold} (FR).
+
+Esto va a dar lugar a un total de 16 visualizaciones (2 cienciogramas * 4 valores de $q$ * 2 algoritmos de distribución).
+
+\subsubsection{Cienciograma: USA (2002)}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma USA (2002) realizadas con el método de distribución Kamada-Kawai}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{usa_q1_KK.png} &
+	\includegraphics[width=0.5\textwidth]{usa_q2_KK.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{usa_q4_KK.png} &
+	\includegraphics[width=0.5\textwidth]{usa_qn-1_KK.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma USA (2002) realizadas con el método de distribución Fruchterman-Reingold}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{usa_q1_FR.png} &
+	\includegraphics[width=0.5\textwidth]{usa_q2_FR.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{usa_q4_FR.png} &
+	\includegraphics[width=0.5\textwidth]{usa_qn-1_FR.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\subsubsection{Cienciograma: World (2002)}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma World (2002) realizadas con el método de distribución Kamada-Kawai}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{world_q1_KK.png} &
+	\includegraphics[width=0.5\textwidth]{world_q2_KK.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{world_q4_KK.png} &
+	\includegraphics[width=0.5\textwidth]{world_qn-1_KK.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma World (2002) realizadas con el método de distribución Fruchterman-Reingold}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{world_q1_FR.png} &
+	\includegraphics[width=0.5\textwidth]{world_q2_FR.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{world_q4_FR.png} &
+	\includegraphics[width=0.5\textwidth]{world_qn-1_FR.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\subsection{Análisis de los métodos de distribución \texttt{K-K} y \texttt{F-R}}
+
+Tras las visualizaciones de esos 2 cienciogramas, se va a hacer un análisis comparativo entre los métodos de distribución utilizados con el objetivo de evaluar cuál de ellos ofrece una representación más clara y estética de las redes. Cabe añadir que en todas las visualizaciones se han señalado los nodos con más grado con un tamaño mayor y rojo, mientras que en el otro extremo aquellos nodos con menos grado son de un tamaño menor y de color azul. De igual manera, los enlaces aumentan o disminuyen su grosor y van cambiando de color de acuerdo a su peso.
+\vspace{0.2cm}
+
+En el caso del método de layout \texttt{Fruhcterman-Reingold}, el algoritmo tiende a distribuir los nodos de manera bastante uniforme, generando visualizaciones simétricas y equilibradas. Con la red completa, sin poda, la red aparece densa, pero a medida que se van eliminando los enlaces menos significativos la representación de la red con cada poda se va volviendo más limpia. Además en todas las visualizaciones se aprecia su forma circular.
+\vspace{0.7cm}
+
+Por otro lado, \texttt{Kamada-Kawai} proporciona resultados más expresivos en términos de estructura, al desaparecer esa forma circular que se adquiría con el método anterior. Conforme va aumentando la poda, las relaciones más fuertes van destacando y se ven claramente aquellos nodos más alejados (nodos raros), con sus respectivas distancias, a diferencia del de \texttt{Fruchterman-Reingold}.
+\vspace{0.2cm}
+
+En conclusión, tras haber comparado ambos métodos se observa que \texttt{Kamada-Kawai} resulta más eficaz para mostrar la estructura interna de la red y los grupos que se pueden llegar a formar, mientras que \texttt{Fruchterman-Reingold} ofrece distribuciones de redes más homogéneas. Desde un punto de vista personal, es mejor para analizar las redes el método de \texttt{Kamada-Kawai}.
+\vspace{0.2cm}
+
+\section{Segunda parte: Análisis de la eficiencia de Pathfinder en Redes Aleatorias}
+
+\subsection{Generación de redes aleatorias}
+
+Para esta segunda parte de la práctica se han generado redes aleatorias de cinco tamaños diferentes: $n = \{500, 1000, 2000, 5000, 10000\}$. Para cada tamaño se han creado 5 redes distintas del mismo tamaño, siguiendo los siguientes parámetros:
+
+\begin{itemize}
+	\item Tamaño de la red: $n$.
+	\item Bit que determina si se genera una red dirigida (matriz no simétrica, valor 0) o no dirigida (matriz simétrica en la diagonal, valor 1): 1.
+	\item Valor a meter en la diagonal (las redes generadas no tienen autoenlaces): 0.
+	\item Tipo de pesos en la red: 1 (reales).
+	\item Rango de pesos de los enlaces: 0.0 a 1.0.
+	\item Probabilidad de creación de un enlace (densidad): 0.1.
+\end{itemize}
+
+Estas redes han servido como entrada para las cinco variantes del algoritmo \texttt{Pathfinder}:
+
+\begin{enumerate}
+	\item Pathfinder original.
+	\item Binary Pathfinder.
+	\item Fast Pathfinder.
+	\item MST-Pathfinder de baja complejidad.
+	\item MST-Pathfinder práctico.
+\end{enumerate}
+
+Todas las ejecuciones se han realizado siguiendo las especificaciones del guión: con $r=\infty$ y $q=n-1$, y se han ido midiendo los tiempos de ejecución promedio de una de las variantes sobre las 5 redes de cada tamaño dado. También se ha establecido un tiempo máximo (Timeout) de 1800 segundos.
+
+\subsection{Resultados de los tiempos de ejecución}
+
+A continuación se muestra la tabla con los tiempos obtenidos tras ejecutar cada red aleatoria en cada algoritmo, siendo en total 125 ejecuciones de los que se hace la media de los tiempos por cada algoritmo de un mismo tamaño y mismo algoritmo. Además se ha hecho la media de los enlaces así como de la densidad de la misma manera que con los tiempos.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de los tiempos de ejecución (en segundos) de las variantes de Pathfinder en las distintas redes aleatorias}
+\vspace{0.2cm}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{rrrrrrrr}
+\toprule
+\textbf{n} & \textbf{|E|} & \textbf{|D|} & \textbf{Original} & \textbf{Binary} & \textbf{Fast} & \textbf{MST (baja comp.)} & \textbf{MST (práctico)} \\
+\midrule
+500	& 12481.2 & 0.1 & 911.648 & 13.162 & 0.366 & 0.016 & 0.017 \\
+1000	& 49943 & 0.1 & >1800 & 142.468 & 3.039 & 0.071 & 0.064 \\
+2000	& 199884.6 & 0.1 & >1800 & 1777.295 & 29.25 & 0.302 & 0.301 \\
+5000	& 1249862 & 0.1 & >1800 & >1800 & 467.984 & 1.938 & 1.922 \\
+10000& 4999588 & 0.1 & >1800 & >1800 & >1800 & 9.007 & 9.017 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Análisis de los resultados}
+
+Con los resultados obtenidos se pueden comparar las 5 variantes del algoritmo \texttt{Pathfinder} en función del tamaño de las diferentes redes aleatorias (de 500 a 10000 nodos).
+\vspace{0.2cm}
+
+En primer lugar se puede ver que el algoritmo \texttt{Pathfinder original} presenta un comportamiento bastante ineficiente a medida que aumenta el tamaño de la red, al ya tardar bastante con la redes de menor tamaño ($n=500$) y alcanzando el Timeout de los 1800 segundos para redes de tan solo $n=1000$, lo que deja ver con claridad su alta complejidad computacional, al ser un algoritmo de orden $O(n^4)$.
+\vspace{0.2cm}
+
+Pasando a la variante \texttt{Binary Pathfinder}, mejoran los tiempos notablemente con respecto al original, pero sigue siendo ineficiente al llegar a redes de $n=5000$. Esto muestra que la optimización de esta variante permite tratar redes de tamaño medio (dentro de este conjunto), pero todavía muestra limitaciones para las redes más grandes.
+\vspace{0.2cm}
+
+\texttt{Fast Pathfinder} reduce aún más los tiempos de cálculo, permitiendo ejecutar las redes de $n=5000$ en varios minutos, pero es incapaz de hacer lo mismo con las redes de mayor tamaño, $n=10000$ dentro del límite de los 1800 segundos. Aunque con esta variante se consigue mejorar la eficiencia de nuevo, su complejidad sigue siendo relativamente alta con respecto a las variantes \texttt{MST}.
+\vspace{0.2cm}
+
+En cuanto a las variantes de \texttt{MST}, aunque en las redes de un tamaño sea algo más rápida una que otra, la diferencia es de centésimas, ganando en unos casos la de baja complejidad y en otros la práctica, a pesar de ser la de baja complejidad de una eficiencia de orden $O(n^2 * log n)$ y la práctica de eficiencia de orden $O(n^3)$.
+\vspace{0.2cm}
+
+En general, se puede concluir que las variantes basadas en \texttt{MST} son las más adecuadas para procesar redes de gran tamaño, tardando unos pocos segundos para el caso de las de $n=10000$. Las diferencias entre ambas variantes de \texttt{MST} son mínimas en los tamaños analizados, pero su eficiencia se mantiene superior de forma clara respecto al resto de variantes.
+\vspace{0.2cm}
+
+\subsection{Visualización de los PFNETs de las redes aleatorias}
+
+Se han seleccionado 3 PFNETs ($n={2000, 5000, 10000}$) para su visualización, representándose con el algoritmo de distribución \texttt{Radial Axis Layout}.
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs ($r=\infty$, q=n-1) con MST PF de baja complejidad de las redes aleatorias realizadas con el método de distribución Radial Axis Layout}
+\begin{tabular}{cc}
+	\includegraphics[width=0.45\textwidth]{mst_orig_2000_3_RAL.png} &
+	\includegraphics[width=0.45\textwidth]{mst_orig_5000_4_RAL.png} \\
+	$n=2000$ & $n=5000$ \\
+	\includegraphics[width=0.45\textwidth]{mst_orig_10000_1_RAL.png} &
+	\includegraphics[width=0.45\textwidth]{mst_orig_10000_1_RAL_2.png} \\
+	$n=10000$ (inicial) & $n=10000$ (final) \\
+\end{tabular}
+\end{figure}
+
+Cabe mencionar que con la red de 10000 nodos, en Gephi con el método de distribución \texttt{Radial Axis Layout} no se visualiza del todo y aparece durante unas milésimas de segundo la imagen de la izquierda (inicial) para después cortarse la imagen y quedarse como la de la derecha (final). Esto se debe a que la herramienta de Gephi con redes más grandes ya empieza a trabajar de manera más dificultosa. 
+
+\section{Extras opcionales}
+
+\subsection{Primera parte}
+
+Además de los métodos de distribución usados (\textit{Kamada-Kawai} y \textit{Fruchterman-Reingold}), se han probado otros de forma opcional, siendo los siguientes: {\textit{Yifan Hu} y \textit{Radial Axis Layout}.
+\vspace{0.2cm}
+
+\subsubsection{Cienciograma: USA (2002)}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma USA (2002) realizadas con el método de distribución Yifan Hu}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{usa_q1_YH.png} &
+	\includegraphics[width=0.5\textwidth]{usa_q2_YH.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{usa_q4_YH.png} &
+	\includegraphics[width=0.5\textwidth]{usa_qn-1_YH.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma USA (2002) realizadas con el método de distribución Radial Axis Layout}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{usa_q1_RAL.png} &
+	\includegraphics[width=0.5\textwidth]{usa_q2_RAL.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{usa_q4_RAL.png} &
+	\includegraphics[width=0.5\textwidth]{usa_qn-1_RAL.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\subsubsection{Cienciograma: World (2002)}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma World (2002) realizadas con el método de distribución Yifan Hu}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{world_q1_YH.png} &
+	\includegraphics[width=0.5\textwidth]{world_q2_YH.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{world_q4_YH.png} &
+	\includegraphics[width=0.5\textwidth]{world_qn-1_YH.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\caption{Visualizaciones de las PFNETs del cienciograma World (2002) realizadas con el método de distribución Radial Axis Layout}
+\begin{tabular}{cc}
+	\includegraphics[width=0.5\textwidth]{world_q1_RAL.png} &
+	\includegraphics[width=0.5\textwidth]{world_q2_RAL.png} \\
+	PFNET($r=\infty$, q=1) & PFNET($r=\infty$, q=2) \\
+	\includegraphics[width=0.5\textwidth]{world_q4_RAL.png} &
+	\includegraphics[width=0.5\textwidth]{world_qn-1_RAL.png} \\
+	PFNET($r=\infty$, q=4) & PFNET($r=\infty$, q=n-1) \\
+\end{tabular}
+\end{figure}
+
+El método de \texttt{Yifan Hu} a la hora de hacer la visualización combina un enfoque de fuerza gravitatoria y repulsiva, siendo útil para redes grandes o densas (como es el caso de los cienciogramas originales, siendo muy densas sus redes antes de realizar las distintas podas).  Destaca muy bien las relaciones entre los nodos y los posibles grupos que se formen, con menor superposición de los nodos.
+\vspace{0.2cm}
+
+Por otro lado, \texttt{Radial Axis Layout} organiza los nodos de forma concéntrica según su grado, destacando visualmente los nodos más relevantes, especialmente cuando las redes son densas (como en el caso de las redes originales), así como su estructura global. También se puede ver como en las redes originales se forma un círculo al estar fuertemente conectados unos con otros (normal en una red de co-citaciones), mientras que cuando se poda se forma una espiral, convirtiéndose en una forma curiosa de observar la red.
+\vspace{0.2cm}
+
+\subsection{Segunda parte}
+
+Como extra en la segunda parte, al estar las primeras redes aleatorias creadas con poca diferencia de peso (de 0.0 a 1.0) y con una densidad de 0.1, se ha probado a crear otras con más diversidad de pesos (de 0.0 a 10.0 esta vez) y con una menor densidad (0.01) para hacerlas más dispersas. De esta manera, se quería comprobar si había realmente mucha diferencia entre los 2 tipos de redes aleatorias. De igual manera, se ha querido ir más allá y probar con estas nuevas medidas también redes de mayor tamaño, concretamente de $n=15000$.
+
+\begin{itemize}
+	\item Tamaño de la red: $n$.
+	\item Bit que determina si se genera una red dirigida (matriz no simétrica, valor 0) o no dirigida (matriz simétrica en la diagonal, valor 1): 1.
+	\item Valor a meter en la diagonal (las redes generadas no tienen autoenlaces): 0.
+	\item Tipo de pesos en la red: 1 (reales).
+	\item Rango de pesos de los enlaces: 0.0 a 10.0.
+	\item Probabilidad de creación de un enlace (densidad): 0.01.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Comparación de los tiempos de ejecución (en segundos) de las variantes de Pathfinder en las distintas redes aleatorias}
+\vspace{0.2cm}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{rrrrrrrr}
+\toprule
+\textbf{n} & \textbf{|E|} & \textbf{|D|} & \textbf{Original} & \textbf{Binary} & \textbf{Fast} & \textbf{MST (baja comp.)} & \textbf{MST (práctico)} \\
+\midrule
+500	& 1228.2 & 0.01 & 84.353 & 11.556 & 0.318 & 0.005 & 0.002 \\
+1000	& 4991 & 0.01 & >1800 & 116.749 & 2.675 & 0.007 & 0.013 \\
+2000	& 19943 & 0.01 & >1800 & 1741.814 & 29.086 & 0.064 & 0.064 \\
+5000	& 125046.2 & 0.01 & >1800 & >1800 & 481.456 & 0.409 & 0.386 \\
+10000& 500550.2 & 0.01 & >1800 & >1800 & >1800 & 1.527 & 1.521 \\
+15000& 1125405.8 & 0.01 & >1800 & >1800 & >1800 & 3.422 & 3.333 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsubsection{Análisis de las redes aleatorias}
+
+Al comparar los tiempos de ejecución de las variantes de \textit{Pathfinder} entre las redes aleatorias originales (densidad 0.1 y pesos de 0.0 a 1.0) y las redes aleatorias de esta parte opcional (densidad 0.01 y pesos de 0.0 a 10.0) se puede ver que al presentar una densidad 10 veces menor en este caso con respecto a las primeras, se reduce bastante la carga computacional en las distintas variantes, reduciéndose los tiempos de ejecución en varios segundos, lo cual es una mejora bastante significativa.
+\vspace{0.7cm}
+
+El comportamiento de las variantes sigue siendo el mismo: \textit{Pathfinder original}, que sigue siendo ineficiente al seguir sin pasar de redes de $n=500$ nodos, \textit{Binary Pathfinder} igualmente sigue manteniendo una eficiencia decente para las redes pequeñas ($n=2000$) pero pasándose del máximo para el resto, \textit{Fast Pathfinder} ejecuta redes de hasta tamaño medio ($n=5000$) con tiempos razonables pero también hace Timeout con las grandes, y por último, las variantes \textit{MST} nuevamente muestran la mejor eficiencia de todas, observándose una reducción considerable de varios segundos ahora, cuando la red es más dispersa.
+\vspace{0.2cm}
+
+Por último, cabe mencionar que con redes de mayor tamaño como las de $n=15000$ solo llegan a ejecutarse dentro del tiempo establecido (menos de 1800 segundos) con las variantes \textit{MST}, tardando 3 segundos y medio con ambas variantes.
+
+\section{Referencias bibliográficas}
+
+Se han usado contenidos de la asignatura, así como los archivos y carpetas disponibles en prado para generar las redes aleatorias y analizar los cienciogramas. Para la elección de los métodos de distribución también se ha hecho uso del seminario \textit{Visualización de redes en Gephi}.
+
+\end{document}
+	
+
+	
